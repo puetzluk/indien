@@ -1,0 +1,43 @@
+{
+  "start": "2027-01-18",
+  "kategorien": {
+    "krankenhaus": { "de": "Krankenhaus", "en": "Hospital", "farbe": "#2E6E6A" },
+    "reise":       { "de": "Reise", "en": "Travel", "farbe": "#D99A1E" },
+    "alltag":      { "de": "Alltag & Essen", "en": "Daily Life & Food", "farbe": "#B5452B" },
+    "menschen":    { "de": "Menschen", "en": "People", "farbe": "#7D4E78" },
+    "sport":       { "de": "Sport", "en": "Sport", "farbe": "#5B7A3A" },
+    "geschichte":  { "de": "Geschichte", "en": "History", "farbe": "#7A5C3E" },
+    "religion":    { "de": "Religion", "en": "Religion", "farbe": "#C0567A" }
+  },
+  "stationen": [
+    {
+      "name": "Trivandrum",
+      "lat": 8.5241, "lng": 76.9366,
+      "de": "Praktikum im Krankenhaus",
+      "en": "Internship at the hospital"
+    }
+  ],
+  "posts": [
+    {
+      "id": "beispiel-ankunft",
+      "datum": "2027-01-17",
+      "kategorie": "reise",
+      "ort": { "name": "Trivandrum", "lat": 8.5241, "lng": 76.9366 },
+      "titel": {
+        "de": "Beispiel: Ankunft in Trivandrum",
+        "en": "Example: Arriving in Trivandrum"
+      },
+      "teaser": {
+        "de": "So sieht ein Bericht aus. Dieser Text ist nur ein Platzhalter und wird durch den ersten echten Bericht ersetzt.",
+        "en": "This is what a report looks like. This text is only a placeholder and will be replaced by the first real report."
+      },
+      "cover": "bilder/beispiel-backwaters.svg",
+      "bilder": [
+        { "src": "bilder/beispiel-backwaters.svg", "de": "Abendlicht über den Backwaters", "en": "Evening light over the backwaters" },
+        { "src": "bilder/beispiel-kueste.svg", "de": "Die Küste südlich der Stadt", "en": "The coast south of the city" },
+        { "src": "bilder/beispiel-markt.svg", "de": "Gewürze auf dem Markt", "en": "Spices at the market" },
+        { "src": "bilder/beispiel-krankenhaus.svg", "de": "Ein Flur im Krankenhaus", "en": "A hospital corridor" }
+      ]
+    }
+  ]
+}
