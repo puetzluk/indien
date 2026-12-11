@@ -33,20 +33,11 @@
     var k = daten.kategorien[key] || { de: key, en: key, farbe: "#1A1A17" };
     return '<span class="tag" style="--c:' + k.farbe + '">' + zwei(k) + "</span>";
   }
-  var seite = document.body.dataset.page;
-
-  // ---------- Kopfzeile ----------
-  function kopfzeile(daten) {
-    var el = document.querySelector(".ticker .info");
-    if (!el) return;
-    var heute = new Date(); heute.setHours(12, 0, 0, 0);
-    var start = new Date(daten.start + "T12:00:00");
-    var tage = Math.round((start - heute) / 864e5);
-    var zaehler = tage > 0
-      ? zweiHtml("Noch " + tage + " Tage", tage + " days to go")
-      : zweiHtml("Tag " + (1 - tage), "Day " + (1 - tage));
-    el.innerHTML = "Trivandrum · Kerala · 8.52° N 76.94° E · " + zaehler;
+  function nachweis(b) {
+    if (!b || !b.credit) return "";
+    return '<span class="credit">' + (b.credit.url ? '<a href="' + esc(b.credit.url) + '" target="_blank" rel="noopener">' + esc(b.credit.text) + "</a>" : esc(b.credit.text)) + "</span>";
   }
+  var seite = document.body.dataset.page;
 
   document.querySelectorAll(".lang button").forEach(function (b) {
     b.addEventListener("click", function () { setLang(b.dataset.l); });
@@ -65,48 +56,28 @@
   // ---------- Startseite ----------
   function startseite(daten) {
     var posts = daten.posts.slice().sort(function (a, b) { return b.datum.localeCompare(a.datum); });
-    var neu = posts[0];
-    if (neu) {
-      document.getElementById("hero-bild").src = neu.cover;
-      var link = document.getElementById("hero-neu");
-      link.href = "bericht.html?id=" + encodeURIComponent(neu.id);
-      link.innerHTML = '<span class="label">' + zweiHtml("Neuester Bericht", "Latest report") + " · " + datum(neu.datum) + "</span><h2>" + zwei(neu.titel) + "</h2>";
+
+    // Bild der Woche: Klick öffnet es groß
+    var bdw = daten.bildDerWoche || (posts[0] && posts[0].bilder && posts[0].bilder[0]);
+    if (bdw) {
+      var img = document.getElementById("hero-bild");
+      img.src = bdw.src; img.alt = bdw.de || "";
+      document.getElementById("hero-bdw").innerHTML = '<span class="label">' + zweiHtml("Bild der Woche", "Picture of the week") + "</span><h2>" + zwei(bdw) + "</h2>" + nachweis(bdw);
+      function oeffnen() { lightbox(); lbListe = [bdw]; zeige(0); lb.classList.add("offen"); }
+      img.addEventListener("click", oeffnen);
+      img.addEventListener("keydown", function (e) { if (e.key === "Enter") oeffnen(); });
     }
 
-    // Filterleiste
-    var filter = document.getElementById("filter");
-    var aktiv = null;
-    var html = '<button class="alle" aria-pressed="true" data-k="">' + zweiHtml("Alle", "All") + "</button>";
+    // Raster: alle Artikel nach Datum, Kategorien ohne Artikel als Platzhalter
+    var out = posts.map(function (p) { return kachel(daten, p); }).join("");
+    var belegt = {}; posts.forEach(function (p) { belegt[p.kategorie] = true; });
     Object.keys(daten.kategorien).forEach(function (k) {
-      html += '<button aria-pressed="true" data-k="' + k + '" style="--c:' + daten.kategorien[k].farbe + '">' + zwei(daten.kategorien[k]) + "</button>";
+      if (belegt[k]) return;
+      out += '<div class="karte bald"><div class="meta">' + tag(daten, k) + "</div><h3>" + zweiHtml("Bald hier", "Coming soon") + "</h3></div>";
     });
-    filter.innerHTML = html;
+    document.getElementById("raster").innerHTML = out || '<div class="leer">' + zweiHtml("Noch keine Berichte.", "No reports yet.") + "</div>";
 
-    var raster = document.getElementById("raster");
-    function zeichne() {
-      var liste = posts.filter(function (p) { return !aktiv || p.kategorie === aktiv; });
-      var out = liste.map(function (p) { return kachel(daten, p); }).join("");
-      // Leere Kacheln für Kategorien ohne Bericht – „bald hier"
-      var belegt = {}; posts.forEach(function (p) { belegt[p.kategorie] = true; });
-      Object.keys(daten.kategorien).forEach(function (k) {
-        if (belegt[k] || (aktiv && aktiv !== k)) return;
-        out += '<div class="karte bald">' + '<div class="meta">' + tag(daten, k) + "</div><h3>" + zweiHtml("Bald hier", "Coming soon") + "</h3></div>";
-      });
-      raster.innerHTML = out || '<div class="leer">' + zweiHtml("Noch keine Berichte.", "No reports yet.") + "</div>";
-    }
-    filter.addEventListener("click", function (e) {
-      var b = e.target.closest("button"); if (!b) return;
-      aktiv = b.dataset.k || null;
-      filter.querySelectorAll("button").forEach(function (x) {
-        x.setAttribute("aria-pressed", String(!aktiv || x.dataset.k === aktiv || (!x.dataset.k && !aktiv)));
-      });
-      if (aktiv) filter.querySelector(".alle").setAttribute("aria-pressed", "false");
-      zeichne();
-    });
-    zeichne();
     karte(daten, posts);
-
-    // Galerie-Vorschau: die neuesten 8 Bilder
     galerie(document.getElementById("galerie-vorschau"), alleBilder(posts).slice(0, 8));
   }
 
@@ -148,7 +119,7 @@
     posts.forEach(function (p) {
       (p.bilder || []).forEach(function (b) {
         if (gesehen[b.src]) return; gesehen[b.src] = true;
-        liste.push({ src: b.src, de: b.de, en: b.en, post: p });
+        liste.push({ src: b.src, de: b.de, en: b.en, credit: b.credit, post: p });
       });
     });
     return liste;
@@ -176,15 +147,16 @@
     lbIndex = (i + lbListe.length) % lbListe.length;
     var b = lbListe[lbIndex];
     lb.querySelector("img").src = b.src;
-    lb.querySelector("p").innerHTML = zwei(b) + (b.post && seite !== "bericht" ? ' · <a href="bericht.html?id=' + encodeURIComponent(b.post.id) + '">' + zwei(b.post.titel) + "</a>" : "");
+    lb.querySelector("p").innerHTML = zwei(b) + (b.credit ? " · " + nachweis(b) : "") + (b.post && seite !== "bericht" ? ' · <a href="bericht.html?id=' + encodeURIComponent(b.post.id) + '">' + zwei(b.post.titel) + "</a>" : "");
   }
   function schliessen() { lb.classList.remove("offen"); }
   function galerie(el, liste) {
     if (!el) return;
     el.innerHTML = liste.map(function (b, i) {
-      return '<figure data-i="' + i + '"><img loading="lazy" src="' + esc(b.src) + '" alt="' + esc(b.de) + '"><figcaption>' + zwei(b) + "</figcaption></figure>";
+      return '<figure data-i="' + i + '"><img loading="lazy" src="' + esc(b.src) + '" alt="' + esc(b.de) + '"><figcaption>' + zwei(b) + nachweis(b) + "</figcaption></figure>";
     }).join("") || '<div class="leer">' + zweiHtml("Noch keine Bilder.", "No pictures yet.") + "</div>";
     el.addEventListener("click", function (e) {
+      if (e.target.closest("a")) return;
       var f = e.target.closest("figure"); if (!f) return;
       lightbox(); lbListe = liste; zeige(+f.dataset.i); lb.classList.add("offen");
     });
@@ -203,15 +175,28 @@
     document.getElementById("b-titel").innerHTML = zwei(p.titel);
 
     var text = document.getElementById("text");
+    var bilder = (p.bilder || []).map(function (b) { return { src: b.src, de: b.de, en: b.en, credit: b.credit, post: p }; });
+    function finde(src) { for (var k = 0; k < bilder.length; k++) if (bilder[k].src === src) return bilder[k]; return null; }
     Promise.all(["de", "en"].map(function (l) {
       return fetch("content/posts/" + p.id + "." + l + ".md").then(function (r) { return r.ok ? r.text() : ""; }).catch(function () { return ""; });
     })).then(function (t) {
       var de = window.marked ? marked.parse(t[0]) : esc(t[0]);
       var en = t[1] ? (window.marked ? marked.parse(t[1]) : esc(t[1])) : de;
       text.innerHTML = '<div data-only="de">' + de + '</div><div data-only="en">' + en + "</div>";
+      // Bilder im Text: als <figure> mit Unterschrift, Klick vergrößert
+      text.querySelectorAll("img").forEach(function (img) {
+        var src = img.getAttribute("src"), b = finde(src);
+        if (!b) { b = { src: src, de: img.alt, en: img.alt, post: p }; bilder.push(b); }
+        var fig = document.createElement("figure");
+        fig.className = "im-text";
+        var par = img.parentNode;
+        (par.tagName === "P" && par.childNodes.length === 1 ? par : img).replaceWith(fig);
+        fig.appendChild(img);
+        fig.insertAdjacentHTML("beforeend", "<figcaption>" + zwei(b) + nachweis(b) + "</figcaption>");
+        img.addEventListener("click", function () { lightbox(); lbListe = bilder; zeige(bilder.indexOf(b)); lb.classList.add("offen"); });
+      });
+      galerie(document.getElementById("b-galerie"), bilder);
     });
-
-    galerie(document.getElementById("b-galerie"), (p.bilder || []).map(function (b) { return { src: b.src, de: b.de, en: b.en, post: p }; }));
 
     var vor = posts[i - 1], nach = posts[i + 1], nav = "";
     nav += vor ? '<a href="bericht.html?id=' + encodeURIComponent(vor.id) + '"><small>' + zweiHtml("← Vorheriger", "← Previous") + "</small>" + zwei(vor.titel) + "</a>" : "<span></span>";
@@ -223,7 +208,6 @@
   fetch("content/posts.json", { cache: "no-cache" })
     .then(function (r) { return r.json(); })
     .then(function (daten) {
-      kopfzeile(daten);
       if (seite === "start") startseite(daten);
       if (seite === "bericht") bericht(daten);
       if (seite === "galerie") {

@@ -1,43 +1,376 @@
 {
-  "start": "2027-01-18",
   "kategorien": {
-    "krankenhaus": { "de": "Krankenhaus", "en": "Hospital", "farbe": "#2E6E6A" },
-    "reise":       { "de": "Reise", "en": "Travel", "farbe": "#D99A1E" },
-    "alltag":      { "de": "Alltag & Essen", "en": "Daily Life & Food", "farbe": "#B5452B" },
-    "menschen":    { "de": "Menschen", "en": "People", "farbe": "#7D4E78" },
-    "sport":       { "de": "Sport", "en": "Sport", "farbe": "#5B7A3A" },
-    "geschichte":  { "de": "Geschichte", "en": "History", "farbe": "#7A5C3E" },
-    "religion":    { "de": "Religion", "en": "Religion", "farbe": "#C0567A" }
+    "krankenhaus": {
+      "de": "Krankenhaus",
+      "en": "Hospital",
+      "farbe": "#2E6E6A"
+    },
+    "reise": {
+      "de": "Reise",
+      "en": "Travel",
+      "farbe": "#D99A1E"
+    },
+    "alltag": {
+      "de": "Alltag & Essen",
+      "en": "Daily Life & Food",
+      "farbe": "#B5452B"
+    },
+    "menschen": {
+      "de": "Menschen",
+      "en": "People",
+      "farbe": "#7D4E78"
+    },
+    "sport": {
+      "de": "Sport",
+      "en": "Sport",
+      "farbe": "#5B7A3A"
+    },
+    "geschichte": {
+      "de": "Geschichte",
+      "en": "History",
+      "farbe": "#7A5C3E"
+    },
+    "religion": {
+      "de": "Religion",
+      "en": "Religion",
+      "farbe": "#C0567A"
+    }
   },
   "stationen": [
     {
       "name": "Trivandrum",
-      "lat": 8.5241, "lng": 76.9366,
+      "lat": 8.5241,
+      "lng": 76.9366,
       "de": "Praktikum im Krankenhaus",
       "en": "Internship at the hospital"
     }
   ],
   "posts": [
     {
-      "id": "beispiel-ankunft",
-      "datum": "2027-01-17",
+      "id": "probe-backwaters",
+      "datum": "2027-01-24",
       "kategorie": "reise",
-      "ort": { "name": "Trivandrum", "lat": 8.5241, "lng": 76.9366 },
+      "ort": {
+        "name": "Alappuzha",
+        "lat": 9.4981,
+        "lng": 76.3388
+      },
       "titel": {
-        "de": "Beispiel: Ankunft in Trivandrum",
-        "en": "Example: Arriving in Trivandrum"
+        "de": "Probeartikel: Backwaters",
+        "en": "Sample article: Backwaters"
       },
-      "teaser": {
-        "de": "So sieht ein Bericht aus. Dieser Text ist nur ein Platzhalter und wird durch den ersten echten Bericht ersetzt.",
-        "en": "This is what a report looks like. This text is only a placeholder and will be replaced by the first real report."
-      },
-      "cover": "bilder/beispiel-backwaters.svg",
       "bilder": [
-        { "src": "bilder/beispiel-backwaters.svg", "de": "Abendlicht über den Backwaters", "en": "Evening light over the backwaters" },
-        { "src": "bilder/beispiel-kueste.svg", "de": "Die Küste südlich der Stadt", "en": "The coast south of the city" },
-        { "src": "bilder/beispiel-markt.svg", "de": "Gewürze auf dem Markt", "en": "Spices at the market" },
-        { "src": "bilder/beispiel-krankenhaus.svg", "de": "Ein Flur im Krankenhaus", "en": "A hospital corridor" }
-      ]
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Houseboat_on_Punnamada_Backwaters_-Kerala.jpg/1920px-Houseboat_on_Punnamada_Backwaters_-Kerala.jpg",
+          "de": "Hausboot auf den Backwaters bei Alappuzha",
+          "en": "Houseboat on the backwaters near Alappuzha",
+          "credit": {
+            "text": "Foto: Varghesepunnamada · CC BY 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Houseboat_on_Punnamada_Backwaters_-Kerala.jpg"
+          }
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Houseboat_on_Alleppey_backwaters_%28Kerala%2C_India_2023%29_%2852703799657%29.jpg/1920px-Houseboat_on_Alleppey_backwaters_%28Kerala%2C_India_2023%29_%2852703799657%29.jpg",
+          "de": "Unterwegs auf dem Wasser",
+          "en": "Out on the water",
+          "credit": {
+            "text": "Foto: Paul Arps · CC BY 2.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Houseboat_on_Alleppey_backwaters_(Kerala,_India_2023)_(52703799657).jpg"
+          }
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Nedumudy_-_Houseboat.jpg/1920px-Nedumudy_-_Houseboat.jpg",
+          "de": "Hausboot bei Nedumudy",
+          "en": "Houseboat near Nedumudy",
+          "credit": {
+            "text": "Foto: Ingo Mehling · CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Nedumudy_-_Houseboat.jpg"
+          }
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Munnar_-_Tea_Plantations.jpg/1920px-Munnar_-_Tea_Plantations.jpg",
+          "de": "Teeplantagen bei Munnar",
+          "en": "Tea plantations near Munnar",
+          "credit": {
+            "text": "Foto: Ingo Mehling · CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Munnar_-_Tea_Plantations.jpg"
+          }
+        }
+      ],
+      "cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Houseboat_on_Punnamada_Backwaters_-Kerala.jpg/1920px-Houseboat_on_Punnamada_Backwaters_-Kerala.jpg",
+      "teaser": {
+        "de": "Platzhalter für einen Bericht. Text und Bilder dienen nur als Beispiel.",
+        "en": "Placeholder for a report. Text and pictures are only an example."
+      },
+      "probe": true
+    },
+    {
+      "id": "probe-erster-tag",
+      "datum": "2027-01-18",
+      "kategorie": "krankenhaus",
+      "ort": {
+        "name": "Trivandrum",
+        "lat": 8.5241,
+        "lng": 76.9366
+      },
+      "titel": {
+        "de": "Probeartikel: Erster Tag im Krankenhaus",
+        "en": "Sample article: First day at the hospital"
+      },
+      "bilder": [
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Medical_college_Gate_Thiruvananthapuram.jpg",
+          "de": "Klinikgelände in Thiruvananthapuram",
+          "en": "Hospital grounds in Thiruvananthapuram",
+          "credit": {
+            "text": "Foto: Adnan Haleem · CC BY-SA 3.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Medical_college_Gate_Thiruvananthapuram.jpg"
+          }
+        }
+      ],
+      "cover": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Medical_college_Gate_Thiruvananthapuram.jpg",
+      "teaser": {
+        "de": "Platzhalter für einen Bericht. Text und Bilder dienen nur als Beispiel.",
+        "en": "Placeholder for a report. Text and pictures are only an example."
+      },
+      "probe": true
+    },
+    {
+      "id": "probe-sadya",
+      "datum": "2027-01-21",
+      "kategorie": "alltag",
+      "ort": {
+        "name": "Trivandrum",
+        "lat": 8.5241,
+        "lng": 76.9366
+      },
+      "titel": {
+        "de": "Probeartikel: Essen vom Bananenblatt",
+        "en": "Sample article: Eating off a banana leaf"
+      },
+      "bilder": [
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Onam_Sadhya_-_Grand_Traditional_Vegetarian_Feast_Served_On_A_Banana_Leaf_-_WikiConference_India_2026_-_Kochi_2026-09-04_03499.jpg/1920px-Onam_Sadhya_-_Grand_Traditional_Vegetarian_Feast_Served_On_A_Banana_Leaf_-_WikiConference_India_2026_-_Kochi_2026-09-04_03499.jpg",
+          "de": "Sadya auf dem Bananenblatt",
+          "en": "Sadya on a banana leaf",
+          "credit": {
+            "text": "Foto: Gangulybiswarup · CC BY 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Onam_Sadhya_-_Grand_Traditional_Vegetarian_Feast_Served_On_A_Banana_Leaf_-_WikiConference_India_2026_-_Kochi_2026-09-04_03499.jpg"
+          }
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Food_For_Onam_Sadhya_-_Grand_Traditional_Vegetarian_Feast_Served_On_A_Banana_Leaf_-_WikiConference_India_2026_-_Kochi_2026-09-04_03528.jpg/1920px-Food_For_Onam_Sadhya_-_Grand_Traditional_Vegetarian_Feast_Served_On_A_Banana_Leaf_-_WikiConference_India_2026_-_Kochi_2026-09-04_03528.jpg",
+          "de": "Die Beilagen werden vorbereitet",
+          "en": "Preparing the side dishes",
+          "credit": {
+            "text": "Foto: Gangulybiswarup · CC BY 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Food_For_Onam_Sadhya_-_Grand_Traditional_Vegetarian_Feast_Served_On_A_Banana_Leaf_-_WikiConference_India_2026_-_Kochi_2026-09-04_03528.jpg"
+          }
+        }
+      ],
+      "cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Onam_Sadhya_-_Grand_Traditional_Vegetarian_Feast_Served_On_A_Banana_Leaf_-_WikiConference_India_2026_-_Kochi_2026-09-04_03499.jpg/1920px-Onam_Sadhya_-_Grand_Traditional_Vegetarian_Feast_Served_On_A_Banana_Leaf_-_WikiConference_India_2026_-_Kochi_2026-09-04_03499.jpg",
+      "teaser": {
+        "de": "Platzhalter für einen Bericht. Text und Bilder dienen nur als Beispiel.",
+        "en": "Placeholder for a report. Text and pictures are only an example."
+      },
+      "probe": true
+    },
+    {
+      "id": "probe-fischer",
+      "datum": "2027-02-07",
+      "kategorie": "menschen",
+      "ort": {
+        "name": "Kochi",
+        "lat": 9.9658,
+        "lng": 76.2421
+      },
+      "titel": {
+        "de": "Probeartikel: Die Fischer von Kochi",
+        "en": "Sample article: The fishermen of Kochi"
+      },
+      "bilder": [
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Kochi_chinese_fishing-net-20080215-01a.jpg/1920px-Kochi_chinese_fishing-net-20080215-01a.jpg",
+          "de": "Chinesische Fischernetze in Kochi",
+          "en": "Chinese fishing nets in Kochi",
+          "credit": {
+            "text": "Foto: Hans A. Rosbach · CC BY-SA 3.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Kochi_chinese_fishing-net-20080215-01a.jpg"
+          }
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Chinese_Fishing_Nets_-_3.jpg/1920px-Chinese_Fishing_Nets_-_3.jpg",
+          "de": "Die Netze werden eingeholt",
+          "en": "Hauling in the nets",
+          "credit": {
+            "text": "Foto: Ingo Mehling · CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Chinese_Fishing_Nets_-_3.jpg"
+          }
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Chinese_Fishing_Nets_-_2.jpg/1920px-Chinese_Fishing_Nets_-_2.jpg",
+          "de": "Fischernetze am Ufer",
+          "en": "Fishing nets on the shore",
+          "credit": {
+            "text": "Foto: Ingo Mehling · CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Chinese_Fishing_Nets_-_2.jpg"
+          }
+        }
+      ],
+      "cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Kochi_chinese_fishing-net-20080215-01a.jpg/1920px-Kochi_chinese_fishing-net-20080215-01a.jpg",
+      "teaser": {
+        "de": "Platzhalter für einen Bericht. Text und Bilder dienen nur als Beispiel.",
+        "en": "Placeholder for a report. Text and pictures are only an example."
+      },
+      "probe": true
+    },
+    {
+      "id": "probe-bootsrennen",
+      "datum": "2027-02-14",
+      "kategorie": "sport",
+      "ort": {
+        "name": "Alappuzha",
+        "lat": 9.5009,
+        "lng": 76.3486
+      },
+      "titel": {
+        "de": "Probeartikel: Schlangenboote",
+        "en": "Sample article: Snake boats"
+      },
+      "bilder": [
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Nehru_Trophy_Boat_Race_2012_7791.JPG/1920px-Nehru_Trophy_Boat_Race_2012_7791.JPG",
+          "de": "Schlangenboote beim Nehru Trophy Race",
+          "en": "Snake boats at the Nehru Trophy Race",
+          "credit": {
+            "text": "Foto: Manoj Karingamadathil · CC BY-SA 3.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Nehru_Trophy_Boat_Race_2012_7791.JPG"
+          }
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Nehru_trophy_boat_race%2C_Alleppey_%289488357610%29.jpg/1920px-Nehru_trophy_boat_race%2C_Alleppey_%289488357610%29.jpg",
+          "de": "Im Gleichtakt rudern",
+          "en": "Rowing in unison",
+          "credit": {
+            "text": "Foto: Ronald Tagra · CC BY 2.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Nehru_trophy_boat_race,_Alleppey_(9488357610).jpg"
+          }
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Nehru_Trophy_Boat_Race_Spirit.jpg/1920px-Nehru_Trophy_Boat_Race_Spirit.jpg",
+          "de": "Stimmung am Ufer",
+          "en": "The atmosphere on the bank",
+          "credit": {
+            "text": "Foto: Varghesepunnamada · CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Nehru_Trophy_Boat_Race_Spirit.jpg"
+          }
+        }
+      ],
+      "cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Nehru_Trophy_Boat_Race_2012_7791.JPG/1920px-Nehru_Trophy_Boat_Race_2012_7791.JPG",
+      "teaser": {
+        "de": "Platzhalter für einen Bericht. Text und Bilder dienen nur als Beispiel.",
+        "en": "Placeholder for a report. Text and pictures are only an example."
+      },
+      "probe": true
+    },
+    {
+      "id": "probe-tempel",
+      "datum": "2027-01-31",
+      "kategorie": "religion",
+      "ort": {
+        "name": "Trivandrum",
+        "lat": 8.4828,
+        "lng": 76.9436
+      },
+      "titel": {
+        "de": "Probeartikel: Ein Abend am Tempel",
+        "en": "Sample article: An evening at the temple"
+      },
+      "bilder": [
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Sree_Padmanabhaswamy_Temple_Lakshadeepam.jpg/1920px-Sree_Padmanabhaswamy_Temple_Lakshadeepam.jpg",
+          "de": "Sree-Padmanabhaswamy-Tempel beim Lakshadeepam",
+          "en": "Sree Padmanabhaswamy Temple during Lakshadeepam",
+          "credit": {
+            "text": "Foto: Arun RJ · CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Sree_Padmanabhaswamy_Temple_Lakshadeepam.jpg"
+          }
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Sree_Padmanabhaswamy_Temple_at_night.jpg/1920px-Sree_Padmanabhaswamy_Temple_at_night.jpg",
+          "de": "Der Tempel bei Nacht",
+          "en": "The temple at night",
+          "credit": {
+            "text": "Foto: JVN5871 · CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Sree_Padmanabhaswamy_Temple_at_night.jpg"
+          }
+        }
+      ],
+      "cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Sree_Padmanabhaswamy_Temple_Lakshadeepam.jpg/1920px-Sree_Padmanabhaswamy_Temple_Lakshadeepam.jpg",
+      "teaser": {
+        "de": "Platzhalter für einen Bericht. Text und Bilder dienen nur als Beispiel.",
+        "en": "Placeholder for a report. Text and pictures are only an example."
+      },
+      "probe": true
+    },
+    {
+      "id": "probe-kueste",
+      "datum": "2027-02-21",
+      "kategorie": "reise",
+      "ort": {
+        "name": "Varkala",
+        "lat": 8.7379,
+        "lng": 76.7163
+      },
+      "titel": {
+        "de": "Probeartikel: Von Kovalam nach Varkala",
+        "en": "Sample article: From Kovalam to Varkala"
+      },
+      "bilder": [
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Varkala_Cliff_by_KS.jpg/1920px-Varkala_Cliff_by_KS.jpg",
+          "de": "Die Klippen von Varkala",
+          "en": "The cliffs of Varkala",
+          "credit": {
+            "text": "Foto: Krissubh · CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Varkala_Cliff_by_KS.jpg"
+          }
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Lighthouse_at_Kovalam_Beach%2C_Thiruvananthapuram.jpg/1920px-Lighthouse_at_Kovalam_Beach%2C_Thiruvananthapuram.jpg",
+          "de": "Leuchtturm am Kovalam Beach",
+          "en": "Lighthouse at Kovalam Beach",
+          "credit": {
+            "text": "Foto: Amitbalani · CC0",
+            "url": "https://commons.wikimedia.org/wiki/File:Lighthouse_at_Kovalam_Beach,_Thiruvananthapuram.jpg"
+          }
+        },
+        {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Varkala_Cliff_Sunset_by_KS.jpg/1920px-Varkala_Cliff_Sunset_by_KS.jpg",
+          "de": "Sonnenuntergang über den Klippen von Varkala",
+          "en": "Sunset over the cliffs of Varkala",
+          "credit": {
+            "text": "Foto: Krissubh · CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Varkala_Cliff_Sunset_by_KS.jpg"
+          }
+        }
+      ],
+      "cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Varkala_Cliff_by_KS.jpg/1920px-Varkala_Cliff_by_KS.jpg",
+      "teaser": {
+        "de": "Platzhalter für einen Bericht. Text und Bilder dienen nur als Beispiel.",
+        "en": "Placeholder for a report. Text and pictures are only an example."
+      },
+      "probe": true
     }
-  ]
+  ],
+  "bildDerWoche": {
+    "woche": "2026-W50",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Varkala_Cliff_Sunset_by_KS.jpg/1920px-Varkala_Cliff_Sunset_by_KS.jpg",
+    "de": "Sonnenuntergang über den Klippen von Varkala",
+    "en": "Sunset over the cliffs of Varkala",
+    "credit": {
+      "text": "Foto: Krissubh · CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Varkala_Cliff_Sunset_by_KS.jpg"
+    }
+  }
 }
