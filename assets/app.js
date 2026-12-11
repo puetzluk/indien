@@ -85,7 +85,7 @@
   function karte(daten, posts) {
     var el = document.getElementById("map");
     if (!el || !window.L) return;
-    var map = L.map(el, { scrollWheelZoom: false, zoomControl: true }).setView([10.2, 76.6], 7);
+    var map = L.map(el, { scrollWheelZoom: true, wheelPxPerZoomLevel: 90, zoomSnap: 0.5, zoomControl: true }).setView([10.2, 76.6], 7);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
       maxZoom: 19
