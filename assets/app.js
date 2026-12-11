@@ -146,6 +146,7 @@
   function zeige(i) {
     lbIndex = (i + lbListe.length) % lbListe.length;
     var b = lbListe[lbIndex];
+    lb.querySelector(".zurueck").style.display = lb.querySelector(".weiter").style.display = lbListe.length > 1 ? "" : "none";
     lb.querySelector("img").src = b.src;
     lb.querySelector("p").innerHTML = zwei(b) + (b.credit ? " · " + nachweis(b) : "") + (b.post && seite !== "bericht" ? ' · <a href="bericht.html?id=' + encodeURIComponent(b.post.id) + '">' + zwei(b.post.titel) + "</a>" : "");
   }
