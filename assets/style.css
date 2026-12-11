@@ -181,7 +181,7 @@ html, body { overflow-x: hidden; }
   .raster { margin: 0; border-left: 0; }
 }
 /* Kartenkacheln farblich ans Design anpassen */
-.leaflet-tile-pane { filter: grayscale(.55) sepia(.3) saturate(.9) contrast(.95) brightness(1.02); }
+
 
 /* ---------- Bild der Woche, Bildnachweise, Bilder im Text ---------- */
 .hero img { cursor: zoom-in; }
@@ -199,3 +199,11 @@ html, body { overflow-x: hidden; }
 .text figure.im-text figcaption .credit { text-transform: none; }
 @media (max-width: 900px) { .text figure.im-text { margin: 1.6em 0; } }
 .hero::before, .hero::after { pointer-events: none; }
+
+/* Kartenumschalter im Seitenstil */
+.leaflet-control-layers { border-radius: 0 !important; border: 1px solid var(--tinte) !important; background: var(--creme); box-shadow: none !important; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+.leaflet-control-layers-expanded { padding: 6px 10px; }
+.leaflet-control-layers label { margin: 2px 0; cursor: pointer; }
+.leaflet-control-layers-selector { accent-color: var(--safran); }
+.leaflet-bar a { border-radius: 0 !important; color: var(--tinte); }
+.pin { box-shadow: 0 0 0 1px var(--gruen), 0 2px 8px rgba(0,0,0,.5); }

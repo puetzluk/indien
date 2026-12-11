@@ -86,10 +86,16 @@
     var el = document.getElementById("map");
     if (!el || !window.L) return;
     var map = L.map(el, { scrollWheelZoom: true, wheelPxPerZoomLevel: 90, zoomSnap: 0.5, zoomControl: true }).setView([10.2, 76.6], 7);
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-      maxZoom: 19
-    }).addTo(map);
+    // Satellitenbild (Esri) mit Ortsnamen darüber; umschaltbar auf Straßenkarte (OSM)
+    var esriAttr = 'Bilder &copy; <a href="https://www.esri.com/">Esri</a>, Maxar, Earthstar Geographics';
+    var satellit = L.layerGroup([
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { attribution: esriAttr, maxZoom: 19 }),
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19 })
+    ]).addTo(map);
+    var strasse = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', maxZoom: 19
+    });
+    L.control.layers({ "Satellit / Satellite": satellit, "Karte / Map": strasse }, null, { position: "topright", collapsed: false }).addTo(map);
     var punkte = [];
     (daten.stationen || []).forEach(function (s) {
       var m = L.marker([s.lat, s.lng], { icon: L.divIcon({ className: "", html: '<div class="pin station"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }) }).addTo(map);
