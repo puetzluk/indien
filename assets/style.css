@@ -180,3 +180,5 @@ html, body { overflow-x: hidden; }
   .karte.bald { min-height: 120px; }
   .raster { margin: 0; border-left: 0; }
 }
+/* Kartenkacheln farblich ans Design anpassen */
+.leaflet-tile-pane { filter: grayscale(.55) sepia(.3) saturate(.9) contrast(.95) brightness(1.02); }

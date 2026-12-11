@@ -115,9 +115,9 @@
     var el = document.getElementById("map");
     if (!el || !window.L) return;
     var map = L.map(el, { scrollWheelZoom: false, zoomControl: true }).setView([10.2, 76.6], 7);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',
-      subdomains: "abcd", maxZoom: 18
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      maxZoom: 19
     }).addTo(map);
     var punkte = [];
     (daten.stationen || []).forEach(function (s) {
